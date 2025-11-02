@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Angel 💕</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#ffeef6">
+</head>
+<body>
+  <!-- Confetti canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Background soft shapes -->
+  <div class="bg-shapes" aria-hidden="true">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <!-- Main container -->
+  <main class="container">
+    <!-- Intro card (envelope + open button) -->
+    <section id="intro" class="card page active" aria-labelledby="intro-title">
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope">
+          <div class="flap"></div>
+          <div class="letter">
+            <h1 id="intro-title" class="title">Happy Birthday, Sayangku 💕</h1>
+            <p class="subtitle">There is a little surprise inside — click to open</p>
+            <p class="small">Tip: buka di HP untuk pengalaman terbaik ✨</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button id="openBtn" class="btn primary">Buka Amplop</button>
+        <button id="playBtn" class="btn subtle" aria-pressed="false" title="Play music">▶️ Play Music</button>
+      </div>
+    </section>
+
+    <!-- Basa-basi card -->
+    <section id="basabasi" class="card page hidden" aria-hidden="true">
+      <h2 class="message-title">Halo sayang 💖</h2>
+      <p class="typing" id="basaText">Ubur ubur ikan lele, lopyuu poll leee. Ihiiii bayik suda besalll diaaa, Kemarin kan udah pake vidio, sekarang pake kodingan donggg ehehe</p>
+      <div class="actions">
+        <button id="nextToSurprise" class="btn primary">Lanjut ke Kejutan</button>
+      </div>
+    </section>
+
+    <!-- Surprise / Message -->
+    <section id="surprise" class="card page hidden" aria-hidden="true">
+      <div class="header-row">
+        <div class="badge">For My Angel</div>
+        <div class="date">Love — Forever</div>
+      </div>
+
+      <h2 class="message-title">Happy Birthday My Dear</h2>
+
+      <div class="typing" id="typing"></div>
+
+      <p class="signature">— With all my heart</p>
+
+      <div class="actions">
+        <button id="galleryBtn" class="btn primary">Lihat Galeri Kenangan</button>
+        <button id="kissBtn" class="btn subtle">💋 Kiss</button>
+        <a id="downloadBtn" class="btn subtle" download="wish-angel.txt" href="#" onclick="downloadNote()">Download Note</a>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="card page hidden" aria-hidden="true">
+      <h3>Kenangan Kita 💞</h3>
+      <div class="slideshow" id="slideshow">
+        <div class="slide"><img src="images/first-cd.jpeg" alt="Foto kenangan 1"><p class="caption">Our First Concert Date</p></div>
+        <div class="slide"><img src="images/first-pb.jpeg" alt="Foto kenangan 2"><p class="caption">Our First Photo Booth</p></div>
+        <div class="slide"><img src="images/eid.jpeg" alt="Foto kenangan 3"><p class="caption">Eid With You</p></div>
+        <div class="slide"><img src="images/couple.jpeg" alt="Foto kenangan 4"><p class="caption">Like a Model</p></div>
+        <div class="slide"><img src="images/smile.jpeg" alt="Foto kenangan 5"><p class="caption">I Really Like Your Smile</p></div>
+      </div>
+
+      <div class="actions">
+        <button id="backBtn" class="btn subtle">Kembali</button>
+        <button id="endBtn" class="btn primary">Pesan Penutup</button>
+      </div>
+    </section>
+
+    <!-- Ending / Final message -->
+    <section id="ending" class="card page hidden" aria-hidden="true">
+      <h2 class="message-title">I Love You Forever, Sayang 💖</h2>
+      <p class="typing" id="endingText">IHII KAMU SUKA GA SAYANGGG, POKONA I LOPYUUUU POLLL CINTAKUUU.</p>
+      <div class="actions">
+        <button id="toStartBtn" class="btn subtle">Kembali ke Awal</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating hearts -->
+  <div id="hearts" aria-hidden="true"></div>
+
+  <!-- Optional audio -->
+  <audio id="bgMusic" src="music/endless-love.mp3" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+:root{
+  --bg-1: #fffafc;
+  --soft-pink: #ffdfe9;
+  --peach: #ffe7d6;
+  --accent: #ff6fa3;
+  --muted: #8b6b79;
+  --card-bg: rgba(255,255,255,0.6);
+  --glass: rgba(255,255,255,0.7);
+  --night-bg: #0f1630;
+  --night-accent: #a78be6;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg-1) 0%, #fff1f7 40%);
+  color: #42293a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  transition: background 0.6s ease, color 0.6s ease;
+}
+
+/* NIGHT MODE (will be toggled via JS) */
+body.night{
+  background: linear-gradient(180deg, #0b1020 0%, #151a2b 60%);
+  color: #e9e7ff;
+}
+
+/* Confetti canvas */
+#confettiCanvas{
+  position:fixed; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:999;
+}
+
+/* Background soft shapes */
+.bg-shapes{position:fixed; inset:0; pointer-events:none; z-index:0}
+.shape{
+  position:absolute;
+  border-radius: 40%;
+  filter: blur(40px);
+  opacity:0.9;
+}
+.shape-1{width:420px;height:420px;background:linear-gradient(135deg,#ffeef6,#ffd6ec); left:-80px; top:-60px; transform:rotate(15deg)}
+.shape-2{width:300px;height:300px;background:linear-gradient(135deg,#fff2dd,#ffdede); right:-60px; bottom:-40px}
+.shape-3{width:180px;height:180px;background:linear-gradient(135deg,#fff6f0,#ffe1f1); right:20%; top:10%}
+
+/* Main container and cards */
+.container{width:100%;max-width:920px;z-index:2}
+.card{
+  background: var(--card-bg);
+  border-radius:18px;
+  padding:30px;
+  box-shadow: 0 8px 30px rgba(66,41,58,0.12);
+  backdrop-filter: blur(8px) saturate(120%);
+  margin-bottom:20px;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+/* Page transition helpers */
+.page {
+  opacity: 0;
+  transform: scale(0.98);
+  pointer-events: none;
+}
+.page.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+.page.hidden { display: none; }
+
+/* Intro / envelope */
+.envelope-wrap{display:flex;justify-content:center;margin-bottom:18px}
+.envelope{
+  width:260px;height:180px;background:linear-gradient(180deg,#fff,#fff4);border-radius:12px;position:relative;
+  box-shadow:0 8px 20px rgba(66,41,58,0.1); overflow:visible;
+}
+.envelope .flap{
+  position:absolute; left:0; right:0; top:-70px; height:120px; background:linear-gradient(180deg,#ffdfe9,#ffe7d6);
+  transform-origin:center; border-radius:10px; box-shadow:0 8px 20px rgba(66,41,58,0.06);
+}
+.envelope.open .flap{ animation: flapOpen 0.9s forwards ease; }
+@keyframes flapOpen { to { transform: translateY(40px) rotateX(180deg); } }
+
+.envelope .letter{ padding:28px 18px; text-align:center; }
+
+.title{
+  font-family: "Playfair Display", serif;
+  font-size:28px; margin:0; color:#3c2130;
+}
+.subtitle{margin:6px 0;color:var(--muted); font-size:14px}
+.small{color:var(--muted); font-size:12px}
+
+.cta-row{display:flex;gap:12px;margin-top:10px;justify-content:center}
+.btn{
+  border:0; border-radius:12px; padding:10px 16px; cursor:pointer;
+  font-weight:600; font-size:15px;
+  box-shadow: 0 4px 14px rgba(255,111,150,0.08);
+}
+.btn.primary{
+  background: linear-gradient(90deg,var(--accent), #ff8fb8);
+  color:white;
+}
+.btn.subtle{
+  background:transparent; color:var(--accent);
+  border:1px solid rgba(255,111,150,0.12);
+}
+
+/* Message */
+.message-title{ font-family:"Playfair Display", serif; font-size:26px; color:#3c2130; margin-top:6px; }
+.typing{ font-size:16px; color:#5b3b48; min-height:80px; margin:10px auto; max-width:700px; }
+
+/* Gallery / slideshow */
+.slideshow{
+    position:relative;
+    width:100%; 
+    height:800px; 
+    overflow:hidden; 
+    border-radius:12px; 
+    margin-top:12px
+}
+.slideshow img{
+    position:absolute; 
+    inset:0; 
+    width:100%; 
+    height:100%; 
+    object-fit:cover; 
+    opacity:1; 
+    transform:scale(1); 
+    transition:opacity .8s ease, transform .8s ease}
+.slideshow img.show{ 
+    opacity:1; 
+    transform:scale(1); }
+.slide{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  transition:opacity 0.8s ease;
+  text-align:center;
+}
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:12px;
+}
+.slide .caption{
+  position:absolute;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  color:white;
+  font-weight:600;
+  text-shadow:1px 1px 6px rgba(0,0,0,0.6);
+}
+.slide.show{opacity:1;}
+
+
+/* Ending */
+.signature{color:var(--muted); font-size:14px; margin-top:10px}
+
+/* Floating hearts and kiss/emoji */
+#hearts{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:3}
+
+/* Responsive */
+@media (max-width:640px){
+  .title{font-size:22px}
+  .message-title{font-size:20px}
+  .card{padding:18px}
+  .slideshow{height:220px}
+}
+
+/* small utility */
+.badge{ background:var(--peach); color:#7a3c4a; padding:6px 12px;border-radius:999px; font-weight:600; font-size:13px; }
+.date{font-size:13px;color:var(--muted)}
